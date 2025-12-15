@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<main class="card">
+    <div class="flex-between">
+        <div>
+            <h1>Create account</h1>
+            <p class="subtitle">Sign up to manage registered users</p>
+        </div>
+        <a th:href="@{/login}" class="muted">Have an account? Sign in</a>
+    </div>
+
+    <div th:if="${success}" class="alert success">
+        Registration successful. You can now <a th:href="@{/login}">sign in</a>.
+    </div>
+
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" required placeholder="Jane Doe">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="field-error"></div>
+        </div>
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" required placeholder="you@example.com">
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="field-error"></div>
+        </div>
+        <div>
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" th:field="*{phone}" required placeholder="+380XXXXXXXXX">
+            <div th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" class="field-error"></div>
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" required placeholder="••••••••">
+            <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="field-error"></div>
+        </div>
+        <button type="submit" class="btn">Create account</button>
+    </form>
+
+    <p class="helper">Already registered? <a th:href="@{/login}">Sign in</a></p>
+</main>
+</body>
+</html>
+
+

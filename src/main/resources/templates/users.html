@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<main class="card" style="width:min(900px,92vw);">
+    <div class="flex-between" style="margin-bottom: 12px;">
+        <div>
+            <h1>Registered users</h1>
+            <p class="subtitle">Manage authenticated accounts</p>
+        </div>
+        <div class="flex-between" style="gap:14px;">
+            <span class="muted" th:text="${#lists.size(users)} + ' total'">0 total</span>
+            <form th:action="@{/logout}" method="post" class="logout-form">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="btn" style="padding:10px 12px;">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="table">
+        <div class="table-head">
+            <div>ID</div>
+            <div>Name</div>
+            <div>Email</div>
+            <div>Phone</div>
+            <div>Roles</div>
+        </div>
+        <div class="table-body" th:if="${#lists.isEmpty(users)}">
+            <div class="table-row empty">
+                <div colspan="5" style="grid-column: 1 / -1; text-align:center;">No users yet</div>
+            </div>
+        </div>
+        <div class="table-body" th:each="user : ${users}">
+            <div class="table-row">
+                <div th:text="${user.id}">1</div>
+                <div th:text="${user.name}">Name</div>
+                <div th:text="${user.email}">email</div>
+                <div th:text="${user.phone}">phone</div>
+                <div th:text="${user.roles == null ? '' : #strings.listJoin(user.roles.![name], ', ')}">ROLE_USER</div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+
+
